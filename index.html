@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>SDGs性別平權</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+}
+
+/* 背景 */
+.game {
+    width: 100vw;
+    height: 100vh;
+    background: url("village-background.jpg") no-repeat center;
+    background-size: cover;
+    position: relative;
+}
+
+/* 標題 */
+.title {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    font-size: 26px;
+    font-weight: bold;
+    color: white;
+}
+
+/* 分數 */
+.score {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 20px;
+    color: white;
+}
+
+/* 🔥 熱氣球按鈕 */
+.house {
+    position: absolute;
+    width: 100px;
+    height: 120px;
+    background: url("hut.png") no-repeat center;
+    background-size: contain;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+/* 滑鼠效果 */
+.house:hover {
+    transform: scale(1.2);
+}
+
+/* 已答過變暗 */
+.house.done {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* 題目框 */
+#quizBox {
+    position: fixed;
+    top: 25%;
+    left: 30%;
+    width: 40%;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    display: none;
+}
+
+/* 結果 */
+#resultBox {
+    position: fixed;
+    top: 30%;
+    left: 30%;
+    width: 40%;
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+    display: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="game">
+
+<div class="title">SDGs性別平權</div>
+<div class="score">答對題數：<span id="score">0</span>/10</div>
+
+<!-- 熱氣球位置（可自己調整） -->
+<div class="house" style="top:55%; left:20%;" onclick="openQ(0,this)"></div>
+<div class="house" style="top:50%; left:40%;" onclick="openQ(1,this)"></div>
+<div class="house" style="top:55%; left:60%;" onclick="openQ(2,this)"></div>
+<div class="house" style="top:60%; left:75%;" onclick="openQ(3,this)"></div>
+<div class="house" style="top:40%; left:25%;" onclick="openQ(4,this)"></div>
+<div class="house" style="top:35%; left:50%;" onclick="openQ(5,this)"></div>
+<div class="house" style="top:35%; left:70%;" onclick="openQ(6,this)"></div>
+<div class="house" style="top:70%; left:35%;" onclick="openQ(7,this)"></div>
+<div class="house" style="top:75%; left:55%;" onclick="openQ(8,this)"></div>
+<div class="house" style="top:65%; left:85%;" onclick="openQ(9,this)"></div>
+
+</div>
+
+<!-- 題目 -->
+<div id="quizBox">
+<h3 id="question"></h3>
+<div id="options"></div>
+</div>
+
+<!-- 結果 -->
+<div id="resultBox"></div>
+
+<script>
+let questions = [
+{q:"性別平權的目標是？",o:["只有男性","男女平等","女性優先"],a:1},
+{q:"女性可以當主管嗎？",o:["可以","不行","不一定"],a:0},
+{q:"薪資平等是？",o:["男女同薪","男性高","女性低"],a:0},
+{q:"教育機會？",o:["男性優先","平等","女性優先"],a:1},
+{q:"家務應該？",o:["女性做","男性做","共同分擔"],a:2},
+{q:"刻板印象是？",o:["正確","偏見","法律"],a:1},
+{q:"女性工程師？",o:["可以","不行","少數"],a:0},
+{q:"SDGs性別平權是第幾項？",o:["5","1","10"],a:0},
+{q:"尊重差異？",o:["歧視","包容","忽略"],a:1},
+{q:"核心精神？",o:["公平","競爭","限制"],a:0}
+];
+
+let score = 0;
+let answered = 0;
+
+/* 開題 */
+function openQ(index, el){
+
+    if(el.classList.contains("done")) return;
+
+    let q = questions[index];
+
+    document.getElementById("quizBox").style.display = "block";
+    document.getElementById("question").innerText = q.q;
+
+    let html = "";
+    q.o.forEach((opt,i)=>{
+        html += `<button onclick="check(${index},${i})">${opt}</button><br><br>`;
+    });
+
+    window.currentEl = el;
+    document.getElementById("options").innerHTML = html;
+}
+
+/* 判斷 */
+function check(qIndex, choice){
+
+    if(choice === questions[qIndex].a){
+        score++;
+    }
+
+    answered++;
+    currentEl.classList.add("done");
+
+    document.getElementById("score").innerText = score;
+    document.getElementById("quizBox").style.display = "none";
+
+    if(answered === 10){
+        showResult();
+    }
+}
+
+/* 結果 */
+function showResult(){
+    let box = document.getElementById("resultBox");
+    box.style.display = "block";
+
+    if(score >= 8){
+        box.innerHTML = `
+        <h2>🎉 恭喜過關！</h2>
+        <a href="level2.html"><button>前往下一關</button></a>
+        `;
+    } else {
+        box.innerHTML = `
+        <h2>❌ 再試一次</h2>
+        <button onclick="location.reload()">重新挑戰</button>
+        `;
+    }
+}
+</script>
+
+</body>
+</html>

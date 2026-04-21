@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>學習證書 - SDGs 性別平權</title>
+    <style>
+        :root {
+            --border-gold: #d4af37;
+            --text-dark: #2c3e50;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: "Microsoft JhengHei", sans-serif;
+        }
+
+        /* 證書主體 */
+        .certificate-container {
+            width: 800px;
+            height: 560px;
+            background: white;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 15px double var(--border-gold);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* 裝飾性內框 */
+        .inner-border {
+            border: 2px solid var(--border-gold);
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+        }
+
+        h1 {
+            font-size: 50px;
+            color: var(--text-dark);
+            margin: 0;
+            letter-spacing: 5px;
+        }
+
+        .award-title {
+            font-size: 32px;
+            color: #b8860b;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .user-name-display {
+            font-size: 40px;
+            border-bottom: 2px solid #333;
+            min-width: 300px;
+            margin: 20px auto;
+            display: inline-block;
+            color: #1a1a1a;
+        }
+
+        .content-text {
+            font-size: 22px;
+            line-height: 1.6;
+            color: #555;
+            padding: 0 40px;
+        }
+
+        .footer-date {
+            margin-top: 30px;
+            font-size: 18px;
+            text-align: right;
+            width: 100%;
+        }
+
+        /* 操作介面 (列印時隱藏) */
+        .controls {
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 18px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        .btn-download {
+            padding: 10px 25px;
+            font-size: 18px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-download:hover {
+            background-color: #219150;
+        }
+
+        /* --- 列印設定 --- */
+        @media print {
+            body { background: white; }
+            .controls { display: none; } /* 隱藏輸入框與按鈕 */
+            .certificate-container {
+                box-shadow: none;
+                border: 15px double var(--border-gold) !important;
+                margin: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="certificate-container" id="printable-area">
+        <div class="inner-border">
+            <h1>榮譽證書</h1>
+            <div class="award-title">🏆 SDGs 性別平權小達人</div>
+            
+            <div>
+                <span class="user-name-display" id="display-name">（請輸入姓名）</span>
+            </div>
+
+            <p class="content-text">
+                恭喜您順利完成「SDGs 性別平權」所有關卡！<br>
+                在挑戰過程中展現了卓越的平權意識與價值觀，<br>
+                特發此證，以資鼓勵。
+            </p>
+
+            <div class="footer-date">
+                發照日期：<span id="current-date"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <label for="name-input">請輸入您的姓名：</label>
+        <input type="text" id="name-input" placeholder="例如：王小明" maxlength="10">
+        <button class="btn-download" onclick="downloadCertificate()">下載 / 列印證書</button>
+    </div>
+
+    <script>
+        // 即時同步姓名
+        const nameInput = document.getElementById('name-input');
+        const displayName = document.getElementById('display-name');
+
+        nameInput.addEventListener('input', function() {
+            displayName.innerText = this.value || "（請輸入姓名）";
+        });
+
+        // 設定今日日期
+        const dateSpan = document.getElementById('current-date');
+        const today = new Date();
+        dateSpan.innerText = `${today.getFullYear()} 年 ${today.getMonth() + 1} 月 ${today.getDate()} 日`;
+
+        // 下載/列印功能
+        function downloadCertificate() {
+            if (!nameInput.value.trim()) {
+                alert("請先輸入您的姓名再進行下載喔！");
+                return;
+            }
+            window.print();
+        }
+    </script>
+</body>
+</html>
